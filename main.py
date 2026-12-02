@@ -9,6 +9,10 @@ pixel buffer, and a hand-rolled PNG encoder (zlib + struct) writes it out.
 Pure Python 3 standard library only: no network, no API key, no image
 model, no third-party package. Deterministic: the same run always writes
 the same bytes.
+
+Why the basket scene wins: the kitten reads instantly at thumbnail size,
+the warm peach palette feels cosy, and the craft is the tidiest of the
+drafts, with the weave, the yarn trail and the curled tail all in place.
 """
 
 import math
@@ -273,6 +277,9 @@ YARN_PINK = (238, 120, 140)
 
 
 def draw_eye(c, cx, cy, rx, ry, iris_col, iris_d, look=(0, 0)):
+    # Eye layers, painted back to front: white, green iris with a darker
+    # lower half for depth, vertical slit pupil (kitten style), then two
+    # white highlights so the eyes look wet and alive.
     # white of eye
     c.ellipse(cx, cy, rx, ry, WHITE, 1.0)
     # iris
@@ -383,6 +390,12 @@ def yarn_ball(c, cx, cy, r, col=YARN_RED, col2=YARN_PINK):
 
 # ---------------- scenes ----------------
 
+# Scene composition for the winning picture:
+#   * an orange tabby kitten peeks out of a wicker basket, centred in frame
+#   * two big green eyes and a pink nose sit low on the face for max cute
+#   * front paws drape over the basket rim, with toe lines on each paw
+#   * a red ball of yarn rests on the rug, with a loose strand to the basket
+#   * warm peach gradient background with soft bokeh and floating hearts
 def scene_basket():
     c = Canvas()
     c.vgrad(PEACH_TOP, PEACH_BOT)
